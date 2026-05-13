@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Installation Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 40px;
+            border-left: 4px solid #667eea;
+            padding-left: 25px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #555;
+            font-size: 1.3rem;
+            margin: 20px 0 15px 0;
+        }
+
+        /* Prerequisites Grid */
+        .prereq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .prereq-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .prereq-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .prereq-card .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .prereq-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .prereq-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .code-block .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #444;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.3s;
+        }
+
+        .code-block .copy-btn:hover {
+            background: #667eea;
+        }
+
+        /* Commands */
+        .command {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .command .cmd {
+            flex: 1;
+            font-family: monospace;
+        }
+
+        .command .copy-cmd {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Note Box */
+        .note-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* Steps */
+        .step {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .step-num {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Table */
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .tech-table th, .tech-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tech-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .tech-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Footer */
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .section h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Tree structure */
+        .tree {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📋 Task Manager Web Application</h1>
+            <p>A Full-Stack Django Task Management System</p>
+            <div class="badge">Installation Guide v1.0</div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="section">
+                <h2>📌 Project Overview</h2>
+                <p>The Task Manager is a full-stack web application built with Django, HTML, CSS, JavaScript, and Bootstrap. It allows users to register, login, and manage their daily tasks with features like task categorization, priority levels, real-time search, category filtering, dark mode, and progress tracking.</p>
+            </div>
+
+            <!-- Prerequisites -->
+            <div class="section">
+                <h2>📋 Prerequisites</h2>
+                <p>Before starting the installation, ensure you have the following software installed on your system:</p>
+                
+                <div class="prereq-grid">
+                    <div class="prereq-card">
+                        <div class="icon">🐍</div>
+                        <h4>Python 3.8+</h4>
+                        <p>Core programming language</p>
+                        <a href="https://python.org/downloads" style="color:#667eea; font-size:0.8rem;">Download</a>
+                    </div>
+                    <div class="prereq-card">
+                        <div class="icon">📦</div>
+                        <h4>PIP</h4>
+                        <p>Python package manager (comes with Python)</p>
+                    </div>
+                    <div class="prereq-card">
+                        <div class="icon">💻</div>
+                        <h4>VS Code / IDE</h4>
+                        <p>Code editor for development</p>
+                        <a href="https://code.visualstudio.com/download" style="color:#667eea; font-size:0.8rem;">Download</a>
+                    </div>
+                    <div class="prereq-card">
+                        <div class="icon">🌐</div>
+                        <h4>Web Browser</h4>
+                        <p>Chrome, Firefox, or Edge</p>
+                    </div>
+                </div>
+
+                <div class="note-box">
+                    <strong>📌 Note:</strong> This project works on Windows, macOS, and Linux. Commands may vary slightly between operating systems.
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="section">
+                <h2>🛠️ Technology Stack</h2>
+                <table class="tech-table">
+                    <thead>
+                        <tr><th>Technology</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Django 4.0+</td><td>Backend framework, authentication, ORM</td></tr>
+                        <tr><td>SQLite</td><td>Database (lightweight, built-in)</td></tr>
+                        <tr><td>HTML5</td><td>Structure of web pages</td></tr>
+                        <tr><td>CSS3</td><td>Styling and animations</td></tr>
+                        <tr><td>Bootstrap 5</td><td>Responsive UI framework</td></tr>
+                        <tr><td>JavaScript</td><td>Interactivity (search, filters, dark mode)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Installation Steps -->
+            <div class="section">
+                <h2>🚀 Installation Steps</h2>
+
+                <!-- Step 1 -->
+                <div class="step">
+                    <h3><span class="step-num">1</span> Create Project Directory</h3>
+                    <p>Open your terminal (Command Prompt on Windows, Terminal on Mac/Linux) and create a new folder for the project.</p>
+                    <div class="command">
+                        <span class="cmd">mkdir taskmanager-project</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('mkdir taskmanager-project')">Copy</button>
+                    </div>
+                    <div class="command">
+                        <span class="cmd">cd taskmanager-project</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('cd taskmanager-project')">Copy</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step">
+                    <h3><span class="step-num">2</span> Create Virtual Environment</h3>
+                    <p>A virtual environment keeps dependencies isolated for this project.</p>
+                    
+                    <p><strong>For Windows:</strong></p>
+                    <div class="command">
+                        <span class="cmd">python -m venv venv</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python -m venv venv')">Copy</button>
+                    </div>
+                    <div class="command">
+                        <span class="cmd">venv\Scripts\activate</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('venv\\Scripts\\activate')">Copy</button>
+                    </div>
+                    
+                    <p><strong>For Mac/Linux:</strong></p>
+                    <div class="command">
+                        <span class="cmd">python3 -m venv venv</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python3 -m venv venv')">Copy</button>
+                    </div>
+                    <div class="command">
+                        <span class="cmd">source venv/bin/activate</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('source venv/bin/activate')">Copy</button>
+                    </div>
+                    
+                    <div class="success-box">
+                        <strong>✓ Verification:</strong> Your terminal prompt should show <code>(venv)</code> at the beginning.
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step">
+                    <h3><span class="step-num">3</span> Install Django</h3>
+                    <p>Install Django using pip (make sure virtual environment is activated).</p>
+                    <div class="command">
+                        <span class="cmd">pip install django</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('pip install django')">Copy</button>
+                    </div>
+                    <div class="command">
+                        <span class="cmd">django-admin --version</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('django-admin --version')">Copy</button>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step">
+                    <h3><span class="step-num">4</span> Create Django Project</h3>
+                    <p>Create the Django project (don't forget the dot at the end!).</p>
+                    <div class="command">
+                        <span class="cmd">django-admin startproject taskmanager .</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('django-admin startproject taskmanager .')">Copy</button>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Important:</strong> The dot (.) at the end creates the project in the current directory.
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step">
+                    <h3><span class="step-num">5</span> Create Tasks App</h3>
+                    <div class="command">
+                        <span class="cmd">python manage.py startapp tasks</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python manage.py startapp tasks')">Copy</button>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step">
+                    <h3><span class="step-num">6</span> Update settings.py</h3>
+                    <p>Open <code>taskmanager/settings.py</code> and add <code>'tasks',</code> to INSTALLED_APPS.</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre style="margin:0; white-space:pre-wrap;">
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'tasks',  # ← Add this line
+]</pre>
+                    </div>
+                </div>
+
+                <!-- Step 7 -->
+                <div class="step">
+                    <h3><span class="step-num">7</span> Create Database Tables</h3>
+                    <div class="command">
+                        <span class="cmd">python manage.py migrate</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python manage.py migrate')">Copy</button>
+                    </div>
+                </div>
+
+                <!-- Step 8 -->
+                <div class="step">
+                    <h3><span class="step-num">8</span> Create Superuser (Admin Account)</h3>
+                    <div class="command">
+                        <span class="cmd">python manage.py createsuperuser</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python manage.py createsuperuser')">Copy</button>
+                    </div>
+                    <p>Enter username, email (optional), and password when prompted.</p>
+                </div>
+
+                <!-- Step 9 -->
+                <div class="step">
+                    <h3><span class="step-num">9</span> Create Model Migrations</h3>
+                    <div class="command">
+                        <span class="cmd">python manage.py makemigrations</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python manage.py makemigrations')">Copy</button>
+                    </div>
+                    <div class="command">
+                        <span class="cmd">python manage.py migrate</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python manage.py migrate')">Copy</button>
+                    </div>
+                </div>
+
+                <!-- Step 10 -->
+                <div class="step">
+                    <h3><span class="step-num">10</span> Create Project Files</h3>
+                    <p>Create the following files in their respective locations:</p>
+                    <div class="tree">
+                        📁 taskmanager-project/<br>
+                        ├── 📁 taskmanager/<br>
+                        │   ├── 📄 settings.py (update as shown)<br>
+                        │   └── 📄 urls.py (update with task URLs)<br>
+                        ├── 📁 tasks/<br>
+                        │   ├── 📄 models.py (create Task model)<br>
+                        │   ├── 📄 views.py (add all views)<br>
+                        │   ├── 📄 forms.py (create TaskForm)<br>
+                        │   ├── 📁 templates/<br>
+                        │   │   └── 📁 tasks/<br>
+                        │   │       ├── 📄 base.html<br>
+                        │   │       ├── 📄 dashboard.html<br>
+                        │   │       ├── 📄 login.html<br>
+                        │   │       ├── 📄 register.html<br>
+                        │   │       └── 📄 task_form.html<br>
+                        │   └── 📁 static/<br>
+                        │       └── 📁 tasks/<br>
+                        │           ├── 📁 css/<br>
+                        │           │   └── 📄 style.css<br>
+                        │           └── 📁 js/<br>
+                        │               └── 📄 script.js<br>
+                        └── 📄 manage.py
+                    </div>
+                </div>
+
+                <!-- Step 11 -->
+                <div class="step">
+                    <h3><span class="step-num">11</span> Add Static Files Settings</h3>
+                    <p>At the bottom of <code>taskmanager/settings.py</code>, add:</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre style="margin:0;">
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']</pre>
+                    </div>
+                </div>
+
+                <!-- Step 12 -->
+                <div class="step">
+                    <h3><span class="step-num">12</span> Run the Development Server</h3>
+                    <div class="command">
+                        <span class="cmd">python manage.py runserver</span>
+                        <button class="copy-cmd" onclick="copyToClipboard('python manage.py runserver')">Copy</button>
+                    </div>
+                    <p>Open your browser and go to: <strong>http://127.0.0.1:8000/</strong></p>
+                    
+                    <div class="success-box">
+                        <strong>✓ Success!</strong> You should see the Login page of your Task Manager application!
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Contents Reference -->
+            <div class="section">
+                <h2>📄 Key File Contents</h2>
+
+                <h3>models.py (tasks/models.py)</h3>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre style="margin:0;">
+from django.db import models
+from django.contrib.auth.models import User
+
+class Task(models.Model):
+    CATEGORY_CHOICES = [
+        ('work', 'Work'),
+        ('personal', 'Personal'),
+        ('study', 'Study'),
+    ]
+    
+    PRIORITY_CHOICES = [
+        ('high', 'High'),
+        ('medium', 'Medium'),
+        ('low', 'Low'),
+    ]
+    
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='personal')
+    priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, default='medium')
+    due_date = models.DateField()
+    is_completed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return self.title</pre>
+                </div>
+
+                <h3>urls.py (taskmanager/urls.py)</h3>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre style="margin:0;">
+from django.contrib import admin
+from django.urls import path
+from tasks import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.login_view, name='login'),
+    path('register/', views.register, name='register'),
+    path('logout/', views.logout_view, name='logout'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('add-task/', views.add_task, name='add_task'),
+    path('edit-task/&lt;int:pk&gt;/', views.edit_task, name='edit_task'),
+    path('delete-task/&lt;int:pk&gt;/', views.delete_task, name='delete_task'),
+    path('toggle-task/&lt;int:pk&gt;/', views.toggle_task, name='toggle_task'),
+]</pre>
+                </div>
+            </div>
+
+            <!-- Testing the Application -->
+            <div class="section">
+                <h2>🧪 Testing the Application</h2>
+                <div class="step">
+                    <h3>Test User Registration</h3>
+                    <p>1. Go to http://127.0.0.1:8000/register/<br>
+                    2. Enter username, password, and confirm password<br>
+                    3. Click Register - you should be automatically logged in</p>
+                </div>
+                <div class="step">
+                    <h3>Test Adding a Task</h3>
+                    <p>1. Click "Add New Task" button<br>
+                    2. Fill in title, description, category, priority, and due date<br>
+                    3. Click "Save Task" - task appears on dashboard</p>
+                </div>
+                <div class="step">
+                    <h3>Test Task Completion</h3>
+                    <p>1. Click the green "Complete" button on any task<br>
+                    2. Task shows as completed with strikethrough text<br>
+                    3. Progress bar updates automatically</p>
+                </div>
+                <div class="step">
+                    <h3>Test Search & Filters</h3>
+                    <p>1. Type in the search box - tasks filter in real-time<br>
+                    2. Click category buttons (Work/Personal/Study) - only selected category shows</p>
+                </div>
+                <div class="step">
+                    <h3>Test Dark Mode</h3>
+                    <p>1. Click the "Dark Mode" button in the top right<br>
+                    2. Interface switches to dark theme<br>
+                    3. Refresh the page - dark mode preference is saved!</p>
+                </div>
+            </div>
+
+            <!-- Troubleshooting -->
+            <div class="section">
+                <h2>🔧 Troubleshooting</h2>
+
+                <div class="note-box">
+                    <strong>❌ "python is not recognized"</strong><br>
+                    Solution: Install Python from python.org and check "Add to PATH" during installation.
+                </div>
+
+                <div class="note-box">
+                    <strong>❌ "django-admin not found"</strong><br>
+                    Solution: Run <code>pip install django</code> again or activate virtual environment first.
+                </div>
+
+                <div class="note-box">
+                    <strong>❌ "No module named tasks"</strong><br>
+                    Solution: Make sure 'tasks' is added to INSTALLED_APPS in settings.py.
+                </div>
+
+                <div class="note-box">
+                    <strong>❌ Static files not loading (CSS/JS)</strong><br>
+                    Solution: Add <code>STATICFILES_DIRS = [BASE_DIR / 'static']</code> to settings.py.
+                </div>
+
+                <div class="note-box">
+                    <strong>❌ Port 8000 already in use</strong><br>
+                    Solution: Run <code>python manage.py runserver 8001</code> to use a different port.
+                </div>
+            </div>
+
+            <!-- Project Structure -->
+            <div class="section">
+                <h2>📁 Complete Project Structure</h2>
+                <div class="tree">
+                    taskmanager-project/<br>
+                    ├── manage.py<br>
+                    ├── db.sqlite3<br>
+                    ├── requirements.txt<br>
+                    ├── taskmanager/<br>
+                    │   ├── __init__.py<br>
+                    │   ├── settings.py<br>
+                    │   ├── urls.py<br>
+                    │   └── wsgi.py<br>
+                    ├── tasks/<br>
+                    │   ├── __init__.py<br>
+                    │   ├── admin.py<br>
+                    │   ├── apps.py<br>
+                    │   ├── models.py<br>
+                    │   ├── views.py<br>
+                    │   ├── forms.py<br>
+                    │   ├── templates/<br>
+                    │   │   └── tasks/<br>
+                    │   │       ├── base.html<br>
+                    │   │       ├── dashboard.html<br>
+                    │   │       ├── login.html<br>
+                    │   │       ├── register.html<br>
+                    │   │       └── task_form.html<br>
+                    │   └── static/<br>
+                    │       └── tasks/<br>
+                    │           ├── css/<br>
+                    │           │   └── style.css<br>
+                    │           └── js/<br>
+                    │               └── script.js<br>
+                    └── venv/
+                </div>
+            </div>
+
+            <!-- Create Requirements -->
+            <div class="section">
+                <h2>📦 Create requirements.txt</h2>
+                <p>After installation, create a requirements file for easy setup on other machines:</p>
+                <div class="command">
+                    <span class="cmd">pip freeze > requirements.txt</span>
+                    <button class="copy-cmd" onclick="copyToClipboard('pip freeze > requirements.txt')">Copy</button>
+                </div>
+                <p>To install on another machine:</p>
+                <div class="command">
+                    <span class="cmd">pip install -r requirements.txt</span>
+                    <button class="copy-cmd" onclick="copyToClipboard('pip install -r requirements.txt')">Copy</button>
+                </div>
+            </div>
+
+            <!-- Quick Start Summary -->
+            <div class="section">
+                <h2>⚡ Quick Start Commands Summary</h2>
+                <div class="code-block">
+                    <pre style="margin:0;">
+# 1. Create and activate virtual environment
+python -m venv venv
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # Mac/Linux
+
+# 2. Install Django
+pip install django
+
+# 3. Create project and app
+django-admin startproject taskmanager .
+python manage.py startapp tasks
+
+# 4. Run migrations
+python manage.py migrate
+python manage.py makemigrations
+python manage.py migrate
+
+# 5. Create admin user
+python manage.py createsuperuser
+
+# 6. Run server
+python manage.py runserver</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>📋 Task Manager Web Application | Built with Django, HTML, CSS, JavaScript & Bootstrap</p>
+            <p>For internship project submission - Savitribai Phule Pune University</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">© 2025 - Installation Guide</p>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Command copied to clipboard!');
+            }, function() {
+                alert('Failed to copy. Please copy manually.');
+            });
+        }
+
+        function copyCode(button) {
+            const pre = button.nextElementSibling;
+            const code = pre.innerText;
+            navigator.clipboard.writeText(code).then(function() {
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
